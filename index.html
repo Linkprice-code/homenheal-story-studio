@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>홈앤힐 쇼핑스토리 스튜디오</title>
+<meta name="description" content="기획안명만 넣으면 쇼핑스토리 시안 3개가 나오는 홈앤힐 시안 제작 도구">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%233d47b0%27/%3E%3Cpath d=%27M7 16l9-8 9 8v9H7z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="story.css"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header class="top"><img src="assets/logo-black.png" alt="Home&amp;Heal"><b>쇼핑스토리 스튜디오</b>
+<nav id="nav"><button data-v="make" class="on">시안 만들기</button><button data-v="history">소재 히스토리</button><button data-v="products">상품·가격</button><button data-v="drafts">저장한 시안</button></nav><span id="ai"></span></header>
+<main id="v-make" class="make">
+  <form id="form" class="side">
+    <label>기획안명<input id="name" maxlength="60" placeholder="예: 설날 세일" autocomplete="off"></label>
+    <label>프롬프트<textarea id="prompt" rows="6" maxlength="2000" placeholder="예: 아이 침대 위주, 최대 30%&#10;알림받기 20%, 장바구니 10%, 카드 7%&#10;방수커버 증정, 밝고 따뜻하게"></textarea></label>
+    <div class="two"><label>시작일<input id="start" type="date"></label><label>종료일<input id="end" type="date"></label></div>
+    <label>테마<select id="theme"><option value="">자동 선택</option></select></label>
+    <details><summary>상품 직접 고르기 <span id="pcount">자동</span></summary><div id="plist" class="plist"></div></details>
+    <label class="chk" id="aiwrap" hidden><input type="checkbox" id="useAi" checked> AI로 문구와 구성 만들기</label>
+    <button class="pri" id="go">시안 3개 만들기</button>
+    <div class="quick" id="quick"></div>
+  </form>
+  <section class="stagewrap"><div class="tabs" id="tabs"></div><div class="canvas" id="canvas"><div class="empty"><p>자료를 불러오는 중입니다.</p></div></div></section>
+  <aside class="side right" id="right" hidden></aside>
+</main>
+<main id="v-history" class="page" hidden></main><main id="v-products" class="page" hidden></main><main id="v-drafts" class="page" hidden></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div><input type="file" id="file" accept="image/*" hidden>
+<script type="module" src="web-api.js"></script>
+<script type="module" src="app.js"></script></body></html>
